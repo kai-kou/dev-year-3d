@@ -1,0 +1,10 @@
+{
+  "_comment": "config.json にコピーして login を書き換える。owner_type は user か org。時刻帯は分単位のオフセット（日本は 540）。",
+  "login": "your-github-login",
+  "owner_type": "user",
+  "epoch": "2026-01-01",
+  "tz_offset_min": 540,
+  "tz_label": "JST",
+  "tz_name": "Asia/Tokyo",
+  "display_name": ""
+}

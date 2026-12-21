@@ -1,0 +1,394 @@
+{
+ "meta": {
+  "login": "octo-demo",
+  "display_name": "octo-demo（架空のデータ）",
+  "redacted": false,
+  "tz_offset_min": 540,
+  "tz_label": "JST",
+  "tz_name": "Asia/Tokyo",
+  "epoch": "2026-01-01",
+  "end_min": 509760,
+  "collected_at": "2026-12-21T00:00:00+09:00",
+  "details_have": 7780,
+  "details_total": 7780,
+  "details_pending": 1355,
+  "verify": [
+   {
+    "key": "prs_created",
+    "label": "PR 作成（起点以降）",
+    "ours": 7780,
+    "github": 7780
+   },
+   {
+    "key": "prs_merged",
+    "label": "PR マージ（起点以降）",
+    "ours": 7044,
+    "github": 7044
+   },
+   {
+    "key": "issues_created",
+    "label": "Issue 起票（起点以降）",
+    "ours": 2767,
+    "github": 2767
+   },
+   {
+    "key": "issues_closed",
+    "label": "Issue クローズ（起点以降）",
+    "ours": 2024,
+    "github": 2024
+   },
+   {
+    "key": "commits",
+    "label": "既定ブランチのコミット（起点以降）",
+    "ours": 13964,
+    "github": 13964
+   }
+  ],
+  "skipped": [],
+  "demo": true
+ },
+ "agents": [
+  {
+   "key": "claude",
+   "label": "Claude"
+  },
+  {
+   "key": "codex",
+   "label": "Codex"
+  },
+  {
+   "key": "cursor",
+   "label": "Cursor"
+  },
+  {
+   "key": "copilot",
+   "label": "Copilot"
+  },
+  {
+   "key": "other",
+   "label": "ほかのエージェント"
+  },
+  {
+   "key": "bot",
+   "label": "ボット（依存更新など）"
+  },
+  {
+   "key": "unknown",
+   "label": "署名なし"
+  }
+ ],
+ "kinds": [
+  {
+   "key": "feat",
+   "label": "機能",
+   "ops": false
+  },
+  {
+   "key": "fix",
+   "label": "修正",
+   "ops": false
+  },
+  {
+   "key": "improve",
+   "label": "改善・リファクタ",
+   "ops": false
+  },
+  {
+   "key": "docs",
+   "label": "ドキュメント",
+   "ops": false
+  },
+  {
+   "key": "content",
+   "label": "コンテンツ制作",
+   "ops": false
+  },
+  {
+   "key": "ops",
+   "label": "定常運用・雑務",
+   "ops": true
+  },
+  {
+   "key": "other",
+   "label": "その他",
+   "ops": false
+  }
+ ],
+ "repos": [
+  {
+   "name": "web-app",
+   "private": false,
+   "lang": "TypeScript",
+   "pr_created": 2188,
+   "pr_merged": 1957,
+   "issues_created": 907,
+   "commits": 2262
+  },
+  {
+   "name": "api-server",
+   "private": false,
+   "lang": "Go",
+   "pr_created": 1748,
+   "pr_merged": 1555,
+   "issues_created": 725,
+   "commits": 1864
+  },
+  {
+   "name": "mobile-app",
+   "private": false,
+   "lang": "Kotlin",
+   "pr_created": 986,
+   "pr_merged": 888,
+   "issues_created": 371,
+   "commits": 1200
+  },
+  {
+   "name": "infra",
+   "private": true,
+   "lang": "HCL",
+   "pr_created": 553,
+   "pr_merged": 496,
+   "issues_created": 191,
+   "commits": 803
+  },
+  {
+   "name": "blog",
+   "private": false,
+   "lang": "MDX",
+   "pr_created": 657,
+   "pr_merged": 593,
+   "issues_created": 232,
+   "commits": 891
+  },
+  {
+   "name": "ops-bot",
+   "private": true,
+   "lang": "Python",
+   "pr_created": 699,
+   "pr_merged": 699,
+   "issues_created": 0,
+   "commits": 5184
+  },
+  {
+   "name": "cli-tool",
+   "private": false,
+   "lang": "Rust",
+   "pr_created": 432,
+   "pr_merged": 388,
+   "issues_created": 117,
+   "commits": 681
+  },
+  {
+   "name": "design-system",
+   "private": false,
+   "lang": "TypeScript",
+   "pr_created": 383,
+   "pr_merged": 348,
+   "issues_created": 112,
+   "commits": 647
+  },
+  {
+   "name": "notes",
+   "private": true,
+   "lang": null,
+   "pr_created": 134,
+   "pr_merged": 120,
+   "issues_created": 112,
+   "commits": 432
+  }
+ ],
+ "months": [
+  {
+   "month": "2026-01",
+   "complete": true,
+   "kpi": {
+    "pr_created": 291,
+    "pr_merged": 262,
+    "pr_closed": 14,
+    "issues_created": 116,
+    "issues_closed": 74,
+    "commits_direct": 203,
+    "commits_bot": 0,
+    "commits_pr": 262
+   },
+   "bytes": 30896,
+   "sha1": "27a280e37900"
+  },
+  {
+   "month": "2026-02",
+   "complete": true,
+   "kpi": {
+    "pr_created": 302,
+    "pr_merged": 273,
+    "pr_closed": 17,
+    "issues_created": 117,
+    "issues_closed": 94,
+    "commits_direct": 205,
+    "commits_bot": 0,
+    "commits_pr": 273
+   },
+   "bytes": 32661,
+   "sha1": "36a7b0a36b50"
+  },
+  {
+   "month": "2026-03",
+   "complete": true,
+   "kpi": {
+    "pr_created": 409,
+    "pr_merged": 360,
+    "pr_closed": 25,
+    "issues_created": 148,
+    "issues_closed": 99,
+    "commits_direct": 221,
+    "commits_bot": 0,
+    "commits_pr": 360
+   },
+   "bytes": 43900,
+   "sha1": "90ccbc10a4c4"
+  },
+  {
+   "month": "2026-04",
+   "complete": true,
+   "kpi": {
+    "pr_created": 470,
+    "pr_merged": 419,
+    "pr_closed": 24,
+    "issues_created": 183,
+    "issues_closed": 115,
+    "commits_direct": 215,
+    "commits_bot": 0,
+    "commits_pr": 419
+   },
+   "bytes": 50947,
+   "sha1": "f60077b83832"
+  },
+  {
+   "month": "2026-05",
+   "complete": true,
+   "kpi": {
+    "pr_created": 605,
+    "pr_merged": 558,
+    "pr_closed": 18,
+    "issues_created": 195,
+    "issues_closed": 157,
+    "commits_direct": 230,
+    "commits_bot": 576,
+    "commits_pr": 558
+   },
+   "bytes": 72147,
+   "sha1": "e5ee2ee1512c"
+  },
+  {
+   "month": "2026-06",
+   "complete": true,
+   "kpi": {
+    "pr_created": 680,
+    "pr_merged": 626,
+    "pr_closed": 32,
+    "issues_created": 226,
+    "issues_closed": 159,
+    "commits_direct": 200,
+    "commits_bot": 597,
+    "commits_pr": 626
+   },
+   "bytes": 79931,
+   "sha1": "2f4a118d01c7"
+  },
+  {
+   "month": "2026-07",
+   "complete": true,
+   "kpi": {
+    "pr_created": 755,
+    "pr_merged": 682,
+    "pr_closed": 49,
+    "issues_created": 256,
+    "issues_closed": 186,
+    "commits_direct": 196,
+    "commits_bot": 599,
+    "commits_pr": 682
+   },
+   "bytes": 87594,
+   "sha1": "58cef9b3ea32"
+  },
+  {
+   "month": "2026-08",
+   "complete": true,
+   "kpi": {
+    "pr_created": 807,
+    "pr_merged": 727,
+    "pr_closed": 47,
+    "issues_created": 263,
+    "issues_closed": 174,
+    "commits_direct": 218,
+    "commits_bot": 589,
+    "commits_pr": 727
+   },
+   "bytes": 92477,
+   "sha1": "9aa2b9c2e01f"
+  },
+  {
+   "month": "2026-09",
+   "complete": true,
+   "kpi": {
+    "pr_created": 870,
+    "pr_merged": 790,
+    "pr_closed": 47,
+    "issues_created": 313,
+    "issues_closed": 233,
+    "commits_direct": 211,
+    "commits_bot": 559,
+    "commits_pr": 790
+   },
+   "bytes": 99267,
+   "sha1": "47381612f515"
+  },
+  {
+   "month": "2026-10",
+   "complete": true,
+   "kpi": {
+    "pr_created": 943,
+    "pr_merged": 853,
+    "pr_closed": 55,
+    "issues_created": 337,
+    "issues_closed": 260,
+    "commits_direct": 201,
+    "commits_bot": 598,
+    "commits_pr": 853
+   },
+   "bytes": 107185,
+   "sha1": "8d49dbbd41f4"
+  },
+  {
+   "month": "2026-11",
+   "complete": true,
+   "kpi": {
+    "pr_created": 964,
+    "pr_merged": 871,
+    "pr_closed": 54,
+    "issues_created": 349,
+    "issues_closed": 266,
+    "commits_direct": 204,
+    "commits_bot": 582,
+    "commits_pr": 871
+   },
+   "bytes": 108734,
+   "sha1": "9944a01f5475"
+  },
+  {
+   "month": "2026-12",
+   "complete": false,
+   "kpi": {
+    "pr_created": 684,
+    "pr_merged": 623,
+    "pr_closed": 35,
+    "issues_created": 264,
+    "issues_closed": 207,
+    "commits_direct": 131,
+    "commits_bot": 385,
+    "commits_pr": 623
+   },
+   "bytes": 77272,
+   "sha1": "cba1f80a7a2f"
+  }
+ ]
+}

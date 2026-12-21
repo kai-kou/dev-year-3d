@@ -1,0 +1,7 @@
+raw/
+cache/
+ledger/
+config.json
+__pycache__/
+*.tmp
+tools/last-run.json
