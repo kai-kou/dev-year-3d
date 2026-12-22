@@ -39,7 +39,7 @@ python3 -m http.server 8000
 # http://localhost:8000/?data=ledger （手元の台帳。スマホ幅では物語表示、末尾に #play で自動再生）
 ```
 
-`?data=` を付けないと `data/`（同梱の架空のデータか、公開用に伏せた写し）を表示する。架空のデータは `python3 tools/demo.py` で作り直せる。
+`?data=` を付けないと `data/`（公開用に伏せた写し。同梱は作者のデータ）を表示する。`python3 tools/demo.py` は `data/` を架空のデータで上書きするので、作者のデータを残したいときは `--data demo` を付けて `?data=demo` で見る。
 
 ## 4. 振り返りを書く
 

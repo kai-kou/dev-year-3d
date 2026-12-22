@@ -1,6 +1,7 @@
 raw/
 cache/
 ledger/
+demo/
 config.json
 __pycache__/
 *.tmp
