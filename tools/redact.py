@@ -9,10 +9,14 @@
     - 非公開リポジトリの名前 → private-01 のような通し番号（PR が多い順）
     - 非公開リポジトリの PR タイトル → 空（revert・hotfix の PR だけ "revert" を残し、変更失敗率の代わりの値を出せるようにする）
     - 伏せたリポジトリの PR・Issue の番号 → リポジトリごとに無作為に振り直した番号（元の番号・順番とは対応しない。--keep-numbers で元のまま）
+--state を付けると、リポジトリの番号の割り当てと番号を振り直す鍵をそのディレクトリに保存し、毎日更新しても同じ番号になる。
+そのディレクトリは公開しない場所（台帳と同じ非公開の側）に置くこと。
     - --all のときは公開リポジトリも repo-01 のような番号にし、タイトルを空にする
 数値（件数・時刻・行数）はそのまま残す。書いたあと tools/check_public.py で確かめること。
 """
 import argparse
+import hashlib
+import hmac
 import json
 import os
 import random
@@ -30,6 +34,8 @@ def main():
     ap.add_argument("--all", action="store_true", help="公開リポジトリも伏せる")
     ap.add_argument("--no-titles", action="store_true", help="公開リポジトリの PR タイトルも空にする（タイトルに非公開の名前が出ることがあるため）")
     ap.add_argument("--keep-numbers", action="store_true", help="PR・Issue の番号を元のままにする（既定は、伏せたリポジトリごとに無作為に振り直す）")
+    ap.add_argument("--state", default=None, help="日をまたいで伏せ方をそろえるための状態を置くディレクトリ（公開しない場所）。"
+                    "repo-map.json（元の名前→番号）と number-key.txt（番号を振り直す鍵）を読み書きする")
     ap.add_argument("--name", default=None, help="見出しに出す名前を差し替える（例: someone）")
     args = ap.parse_args()
 
@@ -37,9 +43,32 @@ def main():
     repos = idx["repos"]
     hide = [i for i, r in enumerate(repos) if args.all or r.get("private", True)]
     order = sorted(hide, key=lambda i: (-repos[i].get("pr_created", 0), -repos[i].get("commits", 0), i))
-    width = max(2, len(str(len(order))))
-    for no, i in enumerate(order, 1):
-        repos[i]["name"] = f"{'repo' if args.all else 'private'}-{no:0{width}d}"
+    orig = {i: repos[i]["name"] for i in hide}
+    prefix = "repo" if args.all else "private"
+    key = None
+    if args.state:
+        # 番号の割り当てを保存して、毎日の更新で repo-NN が入れ替わらないようにする。新しいリポジトリは末尾に足す
+        os.makedirs(args.state, exist_ok=True)
+        mp_path, key_path = os.path.join(args.state, "repo-map.json"), os.path.join(args.state, "number-key.txt")
+        amap = json.load(open(mp_path, encoding="utf-8")) if os.path.exists(mp_path) else {}
+        nxt = max([int(v.rsplit("-", 1)[1]) for v in amap.values()] + [0]) + 1
+        for i in order:
+            if orig[i] not in amap:
+                amap[orig[i]] = f"{prefix}-{nxt:02d}"
+                nxt += 1
+        with open(mp_path, "w", encoding="utf-8") as w:
+            w.write(json.dumps(amap, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+        if not os.path.exists(key_path):
+            with open(key_path, "w") as w:
+                w.write(os.urandom(32).hex() + "\n")
+        key = bytes.fromhex(open(key_path).read().strip())
+        for i in order:
+            repos[i]["name"] = amap[orig[i]]
+    else:
+        width = max(2, len(str(len(order))))
+        for no, i in enumerate(order, 1):
+            repos[i]["name"] = f"{prefix}-{no:0{width}d}"
+    for i in order:
         repos[i]["hidden"] = True
         repos[i]["lang"] = None
     hidden = set(hide)
@@ -66,9 +95,24 @@ def main():
         rng = random.SystemRandom()
         renum = {}
         for r, ns in seen.items():
-            order = sorted(ns)
-            rng.shuffle(order)
-            renum[r] = {n: k for k, n in enumerate(order, 1)}
+            if key is not None:
+                # 鍵付きのハッシュで 7 桁の番号にする。同じ PR は毎日同じ番号になり、元の番号や順番とは対応しない
+                used, mp = set(), {}
+                for n in sorted(ns):
+                    salt = 0
+                    while True:
+                        h = hmac.new(key, f"{orig[r]}#{n}#{salt}".encode(), hashlib.sha256).digest()
+                        v = 1_000_000 + int.from_bytes(h[:8], "big") % 9_000_000
+                        if v not in used:
+                            break
+                        salt += 1
+                    used.add(v)
+                    mp[n] = v
+                renum[r] = mp
+            else:
+                order = sorted(ns)
+                rng.shuffle(order)
+                renum[r] = {n: k for k, n in enumerate(order, 1)}
     if os.path.isdir(args.dst):
         shutil.rmtree(args.dst)
     os.makedirs(args.dst)

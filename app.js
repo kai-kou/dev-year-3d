@@ -232,14 +232,15 @@ function findingList(anchor, clickable) {
 }
 const seg = (attr, opts, cur, label) => el('div', { cls: 'seg', role: 'group', 'aria-label': label }, ...opts.map(([v, t]) => el('button', { type: 'button', [attr]: v, 'aria-pressed': String(v === cur), text: t })));
 
-/* 更新が止まったら見出しの下に出す。毎日 1 回の更新なので、収集から 36 時間を超えたら「止まっている」とみなす。
+/* 更新が止まったら見出しの下に出す。毎日 1 回の更新なので、収集から 36 時間（公開用の伏せたデータは 72 時間）を超えたら「止まっている」とみなす。
    RUN は定期実行が毎回残す tools/last-run.json（無ければ null）。失敗の理由はそこから読む。 */
 let RUN = null;
 function staleNote() {
   const p = $('#period'); if (!p || !endMin) return; const { scope, stamp } = p.dataset;
   const ageH = (Date.now() - (EP + endMin * 60000)) / 36e5, at = RUN && Date.parse(RUN.at), failed = !!RUN && RUN.result === 'failed' && at > EP + endMin * 60000;
-  if (!(ageH > 36) && !failed) { p.textContent = `${scope}・${stamp}`; return; }
-  const b = el('b', { cls: 'stale', text: ageH > 36 ? `⚠ 更新停止 ${ageH >= 48 ? Math.floor(ageH / 24) + ' 日' : Math.round(ageH) + ' 時間'}` : '⚠ 自動更新に失敗' });
+  const lim = idx.meta.redacted ? 72 : 36;   // 公開用（伏せたデータ）は 1 日抜けただけでは警告しない
+  if (!(ageH > lim) && !failed) { p.textContent = `${scope}・${stamp}`; return; }
+  const b = el('b', { cls: 'stale', text: ageH > lim ? `⚠ 更新停止 ${ageH >= 48 ? Math.floor(ageH / 24) + ' 日' : Math.round(ageH) + ' 時間'}` : '⚠ 自動更新に失敗' });
   if (failed && RUN.reason) b.title = String(RUN.reason).slice(0, 200);
   p.textContent = `${stamp}・${scope}`; p.prepend(b, ' ');   // 止まっているときは、いつの時点かを先に読ませる
 }
