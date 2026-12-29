@@ -2,41 +2,41 @@
  "meta": {
   "login": "kai-kou",
   "epoch": "2026-01-01",
-  "end_min": 521618,
-  "collected_at": "2026-12-29T05:38:00+09:00",
-  "details_have": 20938,
-  "details_total": 21234,
-  "details_pending": 359,
+  "end_min": 523058,
+  "collected_at": "2026-12-30T05:38:00+09:00",
+  "details_have": 21042,
+  "details_total": 21318,
+  "details_pending": 341,
   "verify": [
    {
     "key": "prs_created",
     "label": "PR 作成（起点以降）",
-    "ours": 21206,
-    "github": 21206
+    "ours": 21290,
+    "github": 21290
    },
    {
     "key": "prs_merged",
     "label": "PR マージ（起点以降）",
-    "ours": 20740,
-    "github": 20737
+    "ours": 20819,
+    "github": 20816
    },
    {
     "key": "issues_created",
     "label": "Issue 起票（起点以降）",
-    "ours": 15667,
-    "github": 15667
+    "ours": 15720,
+    "github": 15720
    },
    {
     "key": "issues_closed",
     "label": "Issue クローズ（起点以降）",
-    "ours": 13466,
-    "github": 13466
+    "ours": 13504,
+    "github": 13504
    },
    {
     "key": "commits",
     "label": "既定ブランチのコミット（起点以降）",
-    "ours": 205774,
-    "github": 205786
+    "ours": 205954,
+    "github": 205966
    }
   ],
   "skipped": [],
@@ -354,9 +354,9 @@
    "name": "repo-11",
    "private": true,
    "lang": null,
-   "pr_created": 295,
+   "pr_created": 296,
    "pr_merged": 232,
-   "issues_created": 170,
+   "issues_created": 171,
    "commits": 1382,
    "hidden": true
   },
@@ -364,20 +364,20 @@
    "name": "repo-21",
    "private": true,
    "lang": null,
-   "pr_created": 127,
-   "pr_merged": 127,
+   "pr_created": 128,
+   "pr_merged": 128,
    "issues_created": 159,
-   "commits": 128,
+   "commits": 129,
    "hidden": true
   },
   {
    "name": "repo-01",
    "private": true,
    "lang": null,
-   "pr_created": 8550,
-   "pr_merged": 8417,
-   "issues_created": 6117,
-   "commits": 8800,
+   "pr_created": 8597,
+   "pr_merged": 8462,
+   "issues_created": 6157,
+   "commits": 8845,
    "hidden": true
   },
   {
@@ -386,7 +386,7 @@
    "lang": null,
    "pr_created": 158,
    "pr_merged": 156,
-   "issues_created": 75,
+   "issues_created": 81,
    "commits": 390,
    "hidden": true
   },
@@ -464,10 +464,10 @@
    "name": "repo-05",
    "private": true,
    "lang": null,
-   "pr_created": 819,
-   "pr_merged": 817,
+   "pr_created": 824,
+   "pr_merged": 821,
    "issues_created": 1181,
-   "commits": 863,
+   "commits": 867,
    "hidden": true
   },
   {
@@ -564,7 +564,7 @@
    "name": "repo-15",
    "private": true,
    "lang": null,
-   "pr_created": 186,
+   "pr_created": 187,
    "pr_merged": 185,
    "issues_created": 249,
    "commits": 201,
@@ -624,10 +624,10 @@
    "name": "repo-02",
    "private": true,
    "lang": null,
-   "pr_created": 3531,
-   "pr_merged": 3500,
-   "issues_created": 1163,
-   "commits": 4561,
+   "pr_created": 3553,
+   "pr_merged": 3522,
+   "issues_created": 1165,
+   "commits": 4583,
    "hidden": true
   },
   {
@@ -657,7 +657,7 @@
    "pr_created": 83,
    "pr_merged": 83,
    "issues_created": 146,
-   "commits": 10956,
+   "commits": 11053,
    "hidden": true
   },
   {
@@ -764,10 +764,10 @@
    "name": "repo-03",
    "private": true,
    "lang": null,
-   "pr_created": 2032,
-   "pr_merged": 2022,
-   "issues_created": 1576,
-   "commits": 2024,
+   "pr_created": 2039,
+   "pr_merged": 2029,
+   "issues_created": 1580,
+   "commits": 2031,
    "hidden": true
   },
   {
@@ -787,7 +787,7 @@
    "pr_created": 1,
    "pr_merged": 1,
    "issues_created": 0,
-   "commits": 25,
+   "commits": 27,
    "hidden": true
   },
   {
@@ -817,7 +817,7 @@
    "pr_created": 0,
    "pr_merged": 0,
    "issues_created": 0,
-   "commits": 14,
+   "commits": 15,
    "hidden": true
   },
   {
@@ -877,7 +877,7 @@
    "pr_created": 2,
    "pr_merged": 1,
    "issues_created": 12,
-   "commits": 64,
+   "commits": 65,
    "hidden": true
   },
   {
@@ -1129,8 +1129,8 @@
     "commits_bot": 53943,
     "commits_pr": 1881
    },
-   "bytes": 423582,
-   "sha1": "4506002e31b3"
+   "bytes": 423587,
+   "sha1": "aa00b2ca0d2b"
   },
   {
    "month": "2026-11",
@@ -1145,24 +1145,24 @@
     "commits_bot": 79329,
     "commits_pr": 2616
    },
-   "bytes": 601676,
-   "sha1": "c740b603eab1"
+   "bytes": 601711,
+   "sha1": "e0eb439d4b35"
   },
   {
    "month": "2026-12",
    "complete": false,
    "kpi": {
-    "pr_created": 2827,
-    "pr_merged": 2702,
-    "pr_closed": 113,
-    "issues_created": 1881,
-    "issues_closed": 1738,
-    "commits_direct": 1925,
-    "commits_bot": 38055,
-    "commits_pr": 2191
+    "pr_created": 2911,
+    "pr_merged": 2781,
+    "pr_closed": 116,
+    "issues_created": 1934,
+    "issues_closed": 1776,
+    "commits_direct": 1955,
+    "commits_bot": 38152,
+    "commits_pr": 2244
    },
-   "bytes": 482181,
-   "sha1": "27e298ee2a05"
+   "bytes": 495251,
+   "sha1": "b0fb272d310d"
   }
  ]
 }
